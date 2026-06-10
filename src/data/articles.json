@@ -1,0 +1,61 @@
+[
+  {
+    "id": "1",
+    "slug": "art-of-layering-fragrances",
+    "title": "The Art of Layering Fragrances",
+    "excerpt": "Discover how combining two or more scents creates a signature that is entirely your own — a fragrance fingerprint no one else can replicate.",
+    "date": "May 12, 2025",
+    "author": "Essentia Team",
+    "image": "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=800&q=80&fit=crop",
+    "featured": true,
+    "category": "Guide"
+  },
+  {
+    "id": "2",
+    "slug": "understanding-fragrance-families",
+    "title": "Understanding Fragrance Families",
+    "excerpt": "From fresh citrus to deep orientals — learn the major scent families and find out which one speaks to your personality.",
+    "date": "April 28, 2025",
+    "author": "Essentia Team",
+    "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&q=80&fit=crop",
+    "featured": false,
+    "category": "Education"
+  },
+  {
+    "id": "3",
+    "slug": "notes-on-natural-ingredients",
+    "title": "Notes on Natural Ingredients",
+    "excerpt": "Behind every Essentia bottle is a careful selection of organic raw materials. We take you inside the sourcing process.",
+    "date": "April 10, 2025",
+    "author": "Essentia Team",
+    "image": "https://images.unsplash.com/photo-1600612253971-f3f64ab3b1cd?w=800&q=80&fit=crop",
+    "featured": false,
+    "category": "Behind the Scenes"
+  },
+  {
+    "id": "4",
+    "slug": "scent-and-memory",
+    "title": "Scent and Memory: The Invisible Thread",
+    "excerpt": "Science confirms what we have always felt — smell is the sense most powerfully linked to memory and emotion. Here is why.",
+    "date": "March 22, 2025",
+    "author": "Essentia Team",
+    "image": "https://images.unsplash.com/photo-1601295452898-3d2f9a05e4f3?w=800&q=80&fit=crop",
+    "featured": false,
+    "category": "Science"
+  },
+  {
+  "id": "1",
+  "slug": "the-essence-of-essentia",
+  "title": "The Essence of Essentia",
+  "excerpt": "Essentia was born from a simple belief: fragrance is more than a scent—it is a feeling, a memory, and a quiet form of self-expression.",
+  "date": "December 19, 2025",
+  "author": "Essentia Team",
+  "image": "/assets/images/journal/essence-of-essentia.jpg",
+  "image2": "/assets/images/journal/essence-of-essentia-2.jpg",
+  "featured": true,
+  "category": "Brand Story",
+  "content": "Essentia was created from an understanding that fragrance is never just about aroma. It is about presence—how you enter a room, how you linger in someone's memory, and how you feel within yourself. Scent has the quiet power to express what words often cannot, and Essentia exists to honor that subtle language.",
+  "content2": "Every Essentia fragrance is composed with intention. From the opening notes that create the first impression, to the heart that reveals character, and finally the base that stays close to the skin, each layer is designed to evolve naturally over time. We believe a fragrance should move with you, not overpower you—enhancing your identity rather than defining it.\n\nOur approach to perfumery is rooted in balance and restraint. We carefully select ingredients that feel refined yet modern, soft yet distinctive. This balance allows Essentia scents to feel personal, almost instinctive, adapting to different moods, moments, and environments. Whether worn in stillness or motion, each scent becomes part of your rhythm.",
+  "content3": "Essentia also reflects a mindful way of living. In a fast-moving world, fragrance becomes a pause—a moment to reconnect with your senses and ground yourself in the present. Applying perfume is not a routine, but a ritual: an intentional act of self-awareness and quiet confidence.\n\nMore than a product, Essentia is an experience. It invites you to explore scent as an extension of who you are, not as a statement to be announced, but as a presence to be felt. Because true elegance is not loud—it is lasting."
+}
+]

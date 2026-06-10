@@ -1,0 +1,100 @@
+import type { Config } from 'tailwindcss'
+
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          100: '#c2e7e0',
+          200: '#79beb0',
+          300: '#3d9481',
+          400: '#227a69',
+          500: '#1a5c50',
+          600: '#154039',
+          700: '#123029',
+          800: '#0f1f1c',
+          900: '#0a1412',
+          10:  '#ff5c02',
+        },
+        secondary: {
+          100: '#faf5e6',
+          200: '#f0e8cf',
+          300: '#e2d3ab',
+          400: '#d4bc85',
+          500: '#c6a667',
+          600: '#8b742d',
+          700: '#6a5825',
+          10:  '#4d00ff',
+        },
+        neutral: {
+          100: '#ffffff',
+          200: '#e8e8e8',
+          300: '#d2d2d2',
+          400: '#bbbbbb',
+          500: '#a4a4a4',
+          600: '#8e8e8e',
+          700: '#777777',
+          800: '#606060',
+          900: '#4a4a4a',
+          1000: '#333333',
+          10:  '#333333',
+        },
+        red: {
+          100: '#f9e8e8',
+          200: '#f5cece',
+          300: '#eda0a0',
+          400: '#e06a6a',
+          500: '#d14747',
+          10:  '#fb3748',
+        },
+        yellow: {
+          100: '#fbf4e2',
+          200: '#f7eac0',
+          300: '#f1d78c',
+          400: '#eac564',
+          500: '#e2b448',
+          10:  '#ffdb43',
+        },
+        green: {
+          100: '#e8f9f1',
+          200: '#cef1e4',
+          300: '#9cddc1',
+          400: '#6bc19b',
+          500: '#4baf82',
+          10:  '#1fc16b',
+        },
+      },
+      fontFamily: {
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body:    ['Inter', 'sans-serif'],
+      },
+      borderRadius: {
+        card: '16px',
+        btn:  '9999px',
+      },
+      boxShadow: {
+        card:        '0 4px 24px rgba(0,0,0,0.6)',
+        'glow-teal': '0 0 40px rgba(61,148,129,0.3)',
+        'glow-gold': '0 0 40px rgba(198,166,103,0.25)',
+      },
+      fontSize: {
+        hero:    ['clamp(48px,8vw,96px)', { lineHeight: '0.95', fontWeight: '800', letterSpacing: '-0.02em' }],
+        display: ['clamp(36px,5vw,64px)',  { lineHeight: '1.0',  fontWeight: '700', letterSpacing: '-0.01em' }],
+      },
+      transitionTimingFunction: {
+        'expo-out': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'bounce':   'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+      zIndex: {
+        navbar:  '100',
+        overlay: '200',
+        drawer:  '300',
+        modal:   '400',
+        toast:   '500',
+        tooltip: '600',
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config

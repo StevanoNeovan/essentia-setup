@@ -1,0 +1,12 @@
+[
+  { "id": "all", "label": "All" },
+  { "id": "floral", "label": "Floral" },
+  { "id": "woody", "label": "Woody" },
+  { "id": "oriental", "label": "Oriental" },
+  { "id": "fresh", "label": "Fresh" },
+  { "id": "fruity", "label": "Fruity" },
+  { "id": "citrus", "label": "Citrus" },
+  { "id": "aquatic", "label": "Aquatic" },
+  { "id": "spicy", "label": "Spicy" },
+  { "id": "unisex", "label": "Unisex" }
+]
