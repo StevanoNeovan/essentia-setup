@@ -1,14 +1,23 @@
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 
+interface BreadcrumbItem {
+  label: string;
+  to?: string;
+}
+
+interface AdminBreadcrumbProps {
+  items: BreadcrumbItem[];
+}
+
 /**
  * Usage:
  * <AdminBreadcrumb items={[
  *   { label: "Dashboard", to: "/admin" },
- *   { label: "Produk" }   // current page — no `to`
+ *   { label: "Produk" }
  * ]} />
  */
-export default function AdminBreadcrumb({ items = [] }) {
+export default function AdminBreadcrumb({ items }: AdminBreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
       {items.map((item, i) => (
