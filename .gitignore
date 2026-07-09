@@ -5,3 +5,8 @@
 /04_COMPONENT_INVENTORY.md
 /05_PAGE_STRUCTURE_MAP.md
 /{src
+
+node_modules
+dist
+dist-ssr
+*.local
