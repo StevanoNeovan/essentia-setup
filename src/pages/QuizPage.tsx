@@ -12,10 +12,10 @@ const QUESTIONS = [
     text: 'Pick your aesthetic',
     type: 'image' as const,
     options: [
-      { label: 'Floral & Romantic',  value: 'floral',   image: '/assets/images/quiz/aesthetic-floral.jpg' },
-      { label: 'Opulent & Grand',    value: 'oriental', image: '/assets/images/quiz/aesthetic-oriental.jpg' },
-      { label: 'Clean & Minimal',    value: 'fresh',    image: '/assets/images/quiz/aesthetic-fresh.jpg' },
-      { label: 'Wild & Rugged',      value: 'woody',    image: '/assets/images/quiz/aesthetic-woody.jpg' },
+      { label: 'Floral & Romantic',  value: 'floral',   image: '/assets/images/quiz/aesthetic-floral.png' },
+      { label: 'Opulent & Grand',    value: 'oriental', image: '/assets/images/quiz/aesthetic-oriental.png' },
+      { label: 'Clean & Minimal',    value: 'fresh',    image: '/assets/images/quiz/aesthetic-fresh.png' },
+      { label: 'Wild & Rugged',      value: 'woody',    image: '/assets/images/quiz/aesthetic-woody.png' },
     ],
   },
   {
@@ -45,10 +45,10 @@ const QUESTIONS = [
     text: 'Which nature element resonates with you most?',
     type: 'image' as const,
     options: [
-      { label: 'Ocean & Water',  value: 'aquatic',  image: '/assets/images/quiz/nature-ocean.jpg' },
-      { label: 'Forest & Earth', value: 'woody',    image: '/assets/images/quiz/nature-forest.jpg' },
-      { label: 'Garden & Bloom', value: 'floral',   image: '/assets/images/quiz/nature-garden.jpg' },
-      { label: 'Desert & Spice', value: 'oriental', image: '/assets/images/quiz/nature-desert.jpg' },
+      { label: 'Ocean & Water',  value: 'aquatic',  image: '/assets/images/quiz/nature-ocean.png' },
+      { label: 'Forest & Earth', value: 'woody',    image: '/assets/images/quiz/nature-forest.png' },
+      { label: 'Garden & Bloom', value: 'floral',   image: '/assets/images/quiz/nature-garden.png' },
+      { label: 'Desert & Spice', value: 'oriental', image: '/assets/images/quiz/nature-desert.png' },
     ],
   },
 ]
@@ -266,7 +266,10 @@ export default function QuizPage() {
         {isImage ? (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
+            gridTemplateColumns:
+            window.innerWidth < 768
+              ? "repeat(2,1fr)"
+              : "repeat(4,1fr)",
             gap: 16,
             marginBottom: 40,
           }}>
@@ -348,85 +351,101 @@ export default function QuizPage() {
 
 // ── Image Option Card ──────────────────────────────────────────────
 function ImageOption({
-  label, value, image, selected, onSelect,
+  label,
+  value,
+  image,
+  selected,
+  onSelect,
 }: {
-  label: string; value: string; image: string
-  selected: boolean; onSelect: (v: string) => void
+  label: string
+  value: string
+  image: string
+  selected: boolean
+  onSelect: (v: string) => void
 }) {
   const [hovered, setHovered] = useState(false)
-  const active = selected || hovered
 
   return (
     <button
+      type="button"
       onClick={() => onSelect(value)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        position: 'relative',
-        width: '100%',
-        paddingTop: '120%',       // ~4:5 aspect ratio, tall card
-        background: '#181818',
-        border: `2px solid ${selected ? '#3d9481' : 'transparent'}`,
-        borderRadius: 12,
-        overflow: 'hidden',
-        cursor: 'pointer',
-        transition: 'border-color 0.2s, transform 0.25s cubic-bezier(0.16,1,0.3,1)',
-        transform: active ? 'scale(1.02)' : 'scale(1)',
+        width: "100%",
+        aspectRatio: "4 / 5",
+        position: "relative",
+        overflow: "hidden",
+        borderRadius: 16,
+        border: selected
+          ? "2px solid #3d9481"
+          : "1px solid rgba(255,255,255,.08)",
+        backgroundColor: "#161616",
+        cursor: "pointer",
         padding: 0,
+        transition: ".3s",
+        transform: hovered ? "translateY(-4px)" : "translateY(0)",
       }}
     >
-      {/* Image */}
       <img
         src={image}
         alt={label}
+        draggable={false}
         style={{
-          position: 'absolute', inset: 0,
-          width: '100%', height: '100%',
-          objectFit: 'cover', display: 'block',
-          transform: active ? 'scale(1.06)' : 'scale(1)',
-          transition: 'transform 0.5s cubic-bezier(0.16,1,0.3,1)',
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          display: "block",
+          transition: ".35s",
+          transform: hovered ? "scale(1.06)" : "scale(1)",
         }}
       />
 
-      {/* Dark overlay */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        background: selected
-          ? 'rgba(61,148,129,0.35)'
-          : active
-            ? 'rgba(0,0,0,0.2)'
-            : 'rgba(0,0,0,0.1)',
-        transition: 'background 0.25s',
-      }} />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 60%)",
+        }}
+      />
 
-      {/* Selected checkmark */}
       {selected && (
-        <div style={{
-          position: 'absolute', top: 10, right: 10,
-          width: 22, height: 22,
-          background: '#3d9481', borderRadius: '50%',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-          <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
-            <path d="M1 4L4.5 7.5L11 1" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+        <div
+          style={{
+            position: "absolute",
+            top: 12,
+            right: 12,
+            width: 24,
+            height: 24,
+            borderRadius: "50%",
+            background: "#3d9481",
+            color: "#fff",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 14,
+            fontWeight: 700,
+          }}
+        >
+          ✓
         </div>
       )}
 
-      {/* Label at bottom */}
-      <div style={{
-        position: 'absolute', bottom: 0, left: 0, right: 0,
-        padding: '24px 12px 14px',
-        background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)',
-      }}>
-        <span style={{
+      <div
+        style={{
+          position: "absolute",
+          bottom: 14,
+          left: 14,
+          right: 14,
+          color: "#fff",
           fontFamily: "'Plus Jakarta Sans', sans-serif",
-          fontSize: 13, fontWeight: 600,
-          color: '#ffffff',
-          letterSpacing: '0.02em',
-        }}>
-          {label}
-        </span>
+          fontWeight: 600,
+          fontSize: 14,
+          textAlign: "center",
+        }}
+      >
+        {label}
       </div>
     </button>
   )

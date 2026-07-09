@@ -68,7 +68,7 @@ export default function JournalPage() {
       id="journal"
       style={{ background: '#000000', minHeight: '100vh', paddingTop: 72 }}
     >
-      <div style={{ padding: '40px 64px 0', maxWidth: 1440, margin: '0 auto' }}>
+      <div className="journal__container" style={{ padding: '40px 64px 0', maxWidth: 1440, margin: '0 auto' }}>
 
         {/* ── WHAT'S NEW ─────────────────────────────────────── */}
         <p style={{
@@ -78,89 +78,90 @@ export default function JournalPage() {
           What's new
         </p>
 
-        {/*FEATURED SECTION */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '0.9fr 1.1fr',
-              gap: 64,
-              alignItems: 'start',
-              marginBottom: 50,
-            }}
-          >
-            {/* LEFT CONTENT */}
-            <div style={{ paddingTop: 16 }}>
-              <h1
-                style={{
-                  fontFamily: FONT_DISPLAY,
-                  fontSize: 58,
-                  fontWeight: 700,
-                  color: '#ffffff',
-                  lineHeight: 1.1,
-                  marginTop: 0,
-                  marginBottom: 24,
-                }}
-              >
-                {FEATURED.title}
-              </h1>
-
-              <p
-                style={{
-                  fontFamily: FONT_BODY,
-                  fontSize: 18,
-                  fontWeight: 600,
-                  color: '#ffffff',
-                  textTransform: 'uppercase',
-                  marginBottom: 16,
-                }}
-              >
-                {FEATURED.date}
-              </p>
-
-              <p
-                style={{
-                  fontFamily: FONT_BODY,
-                  fontSize: 18,
-                  color: '#ffffff',
-                  lineHeight: '32px',
-                  maxWidth: 600,
-                  marginBottom: 24,
-                }}
-              >
-                {FEATURED.excerpt}
-              </p>
-
-              <DiscoverMore to={`/journal/${FEATURED.slug}`} />
-            </div>
-
-            {/* BIG IMAGE */}
-            <div
+        {/* ── FEATURED SECTION ───────────────────────────────── */}
+        <div
+          className="journal__featured"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '0.9fr 1.1fr',
+            gap: 64,
+            alignItems: 'start',
+            marginBottom: 50,
+          }}
+        >
+          {/* LEFT CONTENT */}
+          <div style={{ paddingTop: 16 }}>
+            <h1
+              className="journal__featured-title"
               style={{
-                width: '100%',
-                height: 500,
-                overflow: 'hidden',
-                background: '#181818',
+                fontFamily: FONT_DISPLAY,
+                fontSize: 58,
+                fontWeight: 700,
+                color: '#ffffff',
+                lineHeight: 1.1,
+                marginTop: 0,
+                marginBottom: 24,
               }}
             >
-              <img
-                src={FEATURED.image}
-                alt={FEATURED.title}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                }}
-              />
-            </div>
+              {FEATURED.title}
+            </h1>
+
+            <p style={{
+              fontFamily: FONT_BODY,
+              fontSize: 18,
+              fontWeight: 600,
+              color: '#ffffff',
+              textTransform: 'uppercase',
+              marginBottom: 16,
+            }}>
+              {FEATURED.date}
+            </p>
+
+            <p style={{
+              fontFamily: FONT_BODY,
+              fontSize: 18,
+              color: '#ffffff',
+              lineHeight: '32px',
+              maxWidth: 600,
+              marginBottom: 24,
+            }}>
+              {FEATURED.excerpt}
+            </p>
+
+            <DiscoverMore to={`/journal/${FEATURED.slug}`} />
           </div>
-        {/* SMALL ARTICLES */}
+
+          {/* BIG IMAGE */}
+          <div
+            className="journal__featured-image"
+            style={{
+              width: '100%',
+              height: 500,
+              overflow: 'hidden',
+              background: '#181818',
+            }}
+          >
+            <img
+              src={FEATURED.image}
+              alt={FEATURED.title}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+              }}
+            />
+          </div>
+        </div>
+
+        {/* ── SMALL ARTICLES ─────────────────────────────────── */}
         <div
+          className="journal__grid"
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             gap: 60,
             marginBottom: 80,
-            alingItems: 'start',
+            alignItems: 'start',
           }}
         >
           {paged.map(article => (
@@ -170,6 +171,7 @@ export default function JournalPage() {
             />
           ))}
         </div>
+
         {/* ── PAGINATION ─────────────────────────────────────── */}
         <div style={{
           display: 'flex', justifyContent: 'center',
@@ -193,21 +195,68 @@ export default function JournalPage() {
         </div>
 
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .journal__container {
+            padding: 24px 20px 0 !important;
+          }
+          .journal__featured {
+            grid-template-columns: 1fr !important;
+            gap: 28px !important;
+            margin-bottom: 36px !important;
+          }
+          /* On mobile: image first, then text */
+          .journal__featured {
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          .journal__featured > div:first-child {
+            order: 2;
+            padding-top: 0 !important;
+          }
+          .journal__featured-image {
+            order: 1;
+            height: 260px !important;
+          }
+          .journal__featured-title {
+            font-size: 32px !important;
+          }
+          .journal__grid {
+            grid-template-columns: 1fr !important;
+            gap: 36px !important;
+            margin-bottom: 48px !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .journal__container {
+            padding: 32px 32px 0 !important;
+          }
+          .journal__featured {
+            gap: 36px !important;
+          }
+          .journal__featured-title {
+            font-size: 40px !important;
+          }
+          .journal__featured-image {
+            height: 380px !important;
+          }
+          .journal__grid {
+            gap: 36px !important;
+          }
+        }
+      `}</style>
     </main>
   )
 }
 
-// ── Small card: image LEFT + text RIGHT (horizontal) ─────────────
-// Matches Figma: 304px wide card = ~120px image + gap + text
-function HorizontalArticleCard({
-  article,
-}: {
-  article: typeof ALL_ARTICLES[0]
-}) {
+// ── Small card: image LEFT + text RIGHT ──────────────────────────
+function HorizontalArticleCard({ article }: { article: typeof ALL_ARTICLES[0] }) {
   const [hovered, setHovered] = useState(false)
 
   return (
     <div
+      className="journal__article-card"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -219,6 +268,7 @@ function HorizontalArticleCard({
     >
       {/* IMAGE */}
       <div
+        className="journal__article-image"
         style={{
           width: 160,
           height: 210,
@@ -241,47 +291,49 @@ function HorizontalArticleCard({
 
       {/* CONTENT */}
       <div>
-        <h3
-          style={{
-            fontFamily: FONT_DISPLAY,
-            fontSize: 22,
-            fontWeight: 700,
-            color: '#ffffff',
-            lineHeight: 1.25,
-            marginTop: 0,
-            marginBottom: 12,
-          }}
-        >
+        <h3 style={{
+          fontFamily: FONT_DISPLAY,
+          fontSize: 22,
+          fontWeight: 700,
+          color: '#ffffff',
+          lineHeight: 1.25,
+          marginTop: 0,
+          marginBottom: 12,
+        }}>
           {article.title}
         </h3>
 
-        <p
-          style={{
-            fontFamily: FONT_BODY,
-            fontSize: 14,
-            color: '#bdbdbd',
-            lineHeight: '30px',
-            marginBottom: 10,
-          }}
-        >
+        <p style={{
+          fontFamily: FONT_BODY,
+          fontSize: 14,
+          color: '#bdbdbd',
+          lineHeight: '30px',
+          marginBottom: 10,
+        }}>
           {article.excerpt.slice(0, 90)}...
         </p>
 
-        <DiscoverMore
-          to={`/journal/${article.slug}`}
-        />
+        <DiscoverMore to={`/journal/${article.slug}`} />
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .journal__article-card {
+            grid-template-columns: 120px 1fr !important;
+            gap: 16px !important;
+          }
+          .journal__article-image {
+            width: 120px !important;
+            height: 160px !important;
+          }
+        }
+      `}</style>
     </div>
   )
 }
 
-
 // ── Pagination button ─────────────────────────────────────────────
-function PaginationBtn({
-  num, active, onClick,
-}: {
-  num: number; active: boolean; onClick: () => void
-}) {
+function PaginationBtn({ num, active, onClick }: { num: number; active: boolean; onClick: () => void }) {
   return (
     <button
       onClick={onClick}

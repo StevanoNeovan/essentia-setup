@@ -6,7 +6,7 @@
     "excerpt": "Discover how combining two or more scents creates a signature that is entirely your own — a fragrance fingerprint no one else can replicate.",
     "date": "May 12, 2025",
     "author": "Essentia Team",
-    "image": "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=800&q=80&fit=crop",
+    "image": "/assets/images/journal/layering-frag.png",
     "featured": true,
     "category": "Guide"
   },
@@ -17,7 +17,7 @@
     "excerpt": "From fresh citrus to deep orientals — learn the major scent families and find out which one speaks to your personality.",
     "date": "April 28, 2025",
     "author": "Essentia Team",
-    "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&q=80&fit=crop",
+    "image": "/assets/images/journal/understan-frag.png",
     "featured": false,
     "category": "Education"
   },
@@ -28,7 +28,7 @@
     "excerpt": "Behind every Essentia bottle is a careful selection of organic raw materials. We take you inside the sourcing process.",
     "date": "April 10, 2025",
     "author": "Essentia Team",
-    "image": "https://images.unsplash.com/photo-1600612253971-f3f64ab3b1cd?w=800&q=80&fit=crop",
+    "image": "/assets/images/journal/natural-frag.png",
     "featured": false,
     "category": "Behind the Scenes"
   },

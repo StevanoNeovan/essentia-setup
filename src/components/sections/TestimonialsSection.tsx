@@ -53,7 +53,7 @@ function TestimonialCard({ quote, name, role, rating }: typeof TESTIMONIALS[0]) 
 
 export default function TestimonialsSection() {
   return (
-    <section style={{ padding: '0px 64px', background: 'transparent' }}>
+    <section className="testimonials-section" style={{ padding: '0px 64px', background: 'transparent' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <h2 className="anim-fade-up" style={{
           fontFamily: FONT_DISPLAY,
@@ -63,7 +63,10 @@ export default function TestimonialsSection() {
         }}>
           Expressions of Gratitude
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28 }}>
+        <div
+          className="testimonials__grid"
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28 }}
+        >
           {TESTIMONIALS.map((t, i) => (
             <div key={t.name} className={`anim-fade-up stagger-${i + 1}`}>
               <TestimonialCard {...t} />
@@ -71,6 +74,26 @@ export default function TestimonialsSection() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .testimonials-section {
+            padding: 60px 20px !important;
+          }
+          .testimonials__grid {
+            grid-template-columns: 1fr !important;
+            gap: 20px !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .testimonials-section {
+            padding: 0 32px !important;
+          }
+          .testimonials__grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

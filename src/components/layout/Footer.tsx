@@ -16,7 +16,7 @@ export default function Footer() {
       {/* Watermark */}
       <div aria-hidden="true" style={{
         position: 'absolute', bottom: -40,
-        fontFamily: FONT_LOGO, fontSize: 200, right: -90,
+        fontFamily: FONT_LOGO, fontSize: 250, right: -50,
         color:'#181818', lineHeight: 1, pointerEvents: 'none',
         userSelect: 'none', whiteSpace: 'nowrap', zIndex: 0,
       }}>
@@ -25,20 +25,23 @@ export default function Footer() {
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: 1280, margin: '0 auto' }}>
         {/* Logo */}
-        <div style={{ textAlign: 'center', marginBottom: 56 }}>
+        <div style={{ textAlign: 'center', marginBottom: 56}}>
           <span style={{
             fontFamily: FONT_LOGO, fontSize: 32,
-            color: '#ffffff', 
+            color: '#ffffff',
           }}>
             essentia
           </span>
         </div>
 
         {/* 3-column grid */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 48, maxWidth: 800, margin: '0 auto',
-        }}>
+        <div
+          className="footer__grid"
+          style={{
+            display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: 48, maxWidth: 800, margin: '0 auto',
+          }}
+        >
           {/* Navigation */}
           <div>
             <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 700, color: '#fff', marginBottom: 20 }}>
@@ -99,6 +102,27 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          footer {
+            padding: 60px 24px 48px !important;
+          }
+          .footer__grid {
+            grid-template-columns: 1fr !important;
+            gap: 40px !important;
+            max-width: 100% !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          footer {
+            padding: 60px 32px 48px !important;
+          }
+          .footer__grid {
+            gap: 32px !important;
+          }
+        }
+      `}</style>
     </footer>
   )
 }

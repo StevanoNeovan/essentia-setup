@@ -14,8 +14,6 @@ export default function HeroSection() {
     const ctx = gsap.context(() => {
 
       // ── INTRO ────────────────────────────────────────────────────
-      // Set hidden SETELAH mount (tidak di inline style),
-      // sehingga kalau GSAP gagal, konten tetap visible
       gsap.set('.hero__headline',     { opacity: 0, y: 40 })
       gsap.set('.hero__subtitle-cta', { opacity: 0, y: 24 })
       gsap.set('.navbar',             { opacity: 0, y: -20 })
@@ -32,7 +30,7 @@ export default function HeroSection() {
           opacity: 1, y: 0, duration: 0.6, ease: 'power2.out'
         }, '-=0.6')
 
-      // ── PARALLAX: bg bergerak lebih lambat dari konten ────────────
+      // ── PARALLAX ────────────────────────────────────────────────
       gsap.to('.hero__bg-image', {
         y: '20%', ease: 'none',
         scrollTrigger: {
@@ -44,9 +42,7 @@ export default function HeroSection() {
         },
       })
 
-      // ── KONTEN FADE pada scroll ──────────────────────────────────
-      // Start lebih lambat (20% bukan 0%) agar konten sempat terbaca
-          gsap.to('.hero__headline', {
+      gsap.to('.hero__headline', {
         y: '-12%',
         opacity: 0,
         ease: 'none',
@@ -59,7 +55,7 @@ export default function HeroSection() {
           invalidateOnRefresh: true,
         },
       })
-          gsap.to('.hero__subtitle-cta', {
+      gsap.to('.hero__subtitle-cta', {
         y: '-16%',
         opacity: 0,
         ease: 'none',
@@ -126,34 +122,31 @@ export default function HeroSection() {
         )`,
       }} />
 
-      {/* Content — opacity 1 by default, GSAP akan set ke 0 lalu animate in */}
-        <div
-          className="hero__content"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 4,
-          }}
-        >
+      {/* Content */}
+      <div
+        className="hero__content"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 4,
+        }}
+      >
 
-          {/* Headline */}
-              <h1
+        {/* Headline */}
+        <h1
           className="hero__headline"
           style={{
             position: 'absolute',
             top: '120px',
             left: '60px',
-
             margin: 0,
             marginTop: 'clamp(24px, 4vw, 48px)',
-
             fontFamily: FONT_DISPLAY,
             fontSize: 'clamp(48px, 6.5vw, 92px)',
             fontWeight: 800,
             lineHeight: 0.95,
             letterSpacing: '-0.02em',
             color: '#fff',
-
             width: 'fit-content',
             whiteSpace: 'nowrap',
           }}
@@ -163,44 +156,41 @@ export default function HeroSection() {
           FOR YOU
         </h1>
 
-          {/* CTA */}
-          <div
-            className="hero__subtitle-cta"
+        {/* CTA */}
+        <div
+          className="hero__subtitle-cta"
+          style={{
+            position: 'absolute',
+            right: '64px',
+            bottom: '120px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: 20,
+            maxWidth: 340,
+          }}
+        >
+          <p
             style={{
-              position: 'absolute',
-
-              right: '64px',
-              bottom: '120px',
-
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-start',
-              gap: 20,
-
-              maxWidth: 340,
+              fontFamily: FONT_BODY,
+              fontSize: 17,
+              fontWeight: 600,
+              color: 'rgba(255,255,255,0.8)',
+              lineHeight: 1.55,
+              margin: 0,
             }}
           >
-            <p
-              style={{
-                fontFamily: FONT_BODY,
-                fontSize: 17,
-                fontWeight: 600,
-                color: 'rgba(255,255,255,0.8)',
-                lineHeight: 1.55,
-                margin: 0,
-              }}
-            >
-              A collection that captures emotions
-              <br />
-              through subtle, lasting notes.
-            </p>
+            A collection that captures emotions
+            <br />
+            through subtle, lasting notes.
+          </p>
 
-            <Button variant="outline" iconRight>
-              Explore Collection
-            </Button>
-          </div>
-
+          <Button variant="outline" iconRight>
+            Explore Collection
+          </Button>
         </div>
+
+      </div>
 
       {/* Wordmark outro */}
       <div className="hero__wordmark-outro" aria-hidden="true" style={{
@@ -211,11 +201,28 @@ export default function HeroSection() {
         fontSize: 'clamp(80px, 15vw, 200px)',
         fontWeight: 800, letterSpacing: '-0.04em',
         color: '#123029',
-        opacity: 0,   // starts hidden, GSAP reveals on scroll
+        opacity: 0,
       }}>
         essentia
       </div>
 
+      <style>{`
+        @media (max-width: 768px) {
+          .hero__headline {
+            top: 100px !important;
+            left: 24px !important;
+            right: 24px !important;
+            white-space: normal !important;
+            font-size: clamp(32px, 8vw, 52px) !important;
+          }
+          .hero__subtitle-cta {
+            right: 24px !important;
+            left: 24px !important;
+            bottom: 80px !important;
+            max-width: 100% !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

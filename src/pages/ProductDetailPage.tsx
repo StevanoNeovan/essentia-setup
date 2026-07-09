@@ -6,7 +6,6 @@ import productsData from '../data/products.json'
 const FONT_DISPLAY = "'Plus Jakarta Sans', sans-serif"
 const FONT_BODY    = "Inter, sans-serif"
 
-// Extended product data with full notes
 const PRODUCTS_EXTENDED: Record<string, any> = {
   'lotus-mirage': {
     topNotes:    'Fresh Water Accord, Bergamot, Dewy Pear',
@@ -35,14 +34,6 @@ const DEFAULT_EXTENDED = {
     { id: 3, name: 'Shieny',  city: 'Surabaya', rating: 4, title: 'FRAGRANCE GUY',       number: 3, date: '11 days ago', text: 'I bought this for my wife for Christmas. She really love the fragrance. She discovered the fragrance during black Friday 2024 at Neiman Marcus in Tyson Corner. It is her go to fragrance.', recommend: true },
   ],
   ratingBreakdown: { 5: 2, 4: 1, 3: 0, 2: 0, 1: 0 },
-}
-
-function StarIcon({ filled }: { filled: boolean }) {
-  return (
-    <svg width="14" height="13" viewBox="0 0 20 20" style={{ fill: filled ? '#eac564' : '#e8e8e8', flexShrink: 0 }}>
-      <path d="M10 1l2.39 7.26H19l-5.39 3.94 2.06 7.26L10 15.27l-5.67 4.19 2.06-7.26L1 7.26h6.61L10 1z"/>
-    </svg>
-  )
 }
 
 function Stars({ rating, size = 14 }: { rating: number; size?: number }) {
@@ -85,18 +76,19 @@ export default function ProductDetailPage() {
     <main style={{ background: '#080e0d', minHeight: '100vh', paddingTop: 72 }}>
 
       {/* ── PRODUCT MAIN ─────────────────────────────────────────── */}
-      <section style={{ padding: '0 66px 80px' }}>
-        <div style={{
-          maxWidth: 1320, margin: '0 auto',
-          display: 'grid', gridTemplateColumns: '675fr 574fr',
-          gap: 64, alignItems: 'start',
-          paddingTop: 100,
-        }}>
-
+      <section className="pd__main-section" style={{ padding: '0 66px 80px' }}>
+        <div
+          className="pd__main-grid"
+          style={{
+            maxWidth: 1320, margin: '0 auto',
+            display: 'grid', gridTemplateColumns: '675fr 574fr',
+            gap: 64, alignItems: 'start',
+            paddingTop: 100,
+          }}
+        >
           {/* LEFT — image */}
           <div style={{
             overflow: 'hidden',
-            borderRadius: 0,
             background: '#0f1f1c',
             aspectRatio: '675 / 695',
           }}>
@@ -108,8 +100,6 @@ export default function ProductDetailPage() {
 
           {/* RIGHT — info */}
           <div style={{ paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 0 }}>
-
-            {/* Name */}
             <h1 style={{
               fontFamily: FONT_DISPLAY, fontSize: 48, fontWeight: 700,
               color: '#ffffff', lineHeight: '57px', marginBottom: 24,
@@ -117,7 +107,6 @@ export default function ProductDetailPage() {
               {product.name} - {product.type}
             </h1>
 
-            {/* Description */}
             <p style={{
               fontFamily: FONT_BODY, fontSize: 18, fontWeight: 400,
               color: '#ffffff', lineHeight: '27px',
@@ -175,7 +164,7 @@ export default function ProductDetailPage() {
       </section>
 
       {/* ── YOU MAY ALSO LIKE ─────────────────────────────────────── */}
-      <section style={{ padding: '0 66px 80px' }}>
+      <section className="pd__related-section" style={{ padding: '0 66px 80px' }}>
         <div style={{ maxWidth: 1320, margin: '0 auto' }}>
           <h2 style={{
             fontFamily: FONT_DISPLAY, fontSize: 48, fontWeight: 600,
@@ -184,7 +173,7 @@ export default function ProductDetailPage() {
             YOU MAY ALSO LIKE
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 72, alignItems: 'start' }}>
+          <div className="pd__related-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 72, alignItems: 'start' }}>
             {related.map(p => (
               <RelatedCard key={p.id} product={p}
                 onAdd={() => { addItem(p as any); openCart() }} />
@@ -194,7 +183,7 @@ export default function ProductDetailPage() {
       </section>
 
       {/* ── REVIEW SECTION ───────────────────────────────────────── */}
-      <section style={{ padding: '0 66px 120px' }}>
+      <section className="pd__review-section" style={{ padding: '0 66px 120px' }}>
         <div style={{ maxWidth: 1320, margin: '0 auto' }}>
 
           <h2 style={{
@@ -205,7 +194,7 @@ export default function ProductDetailPage() {
           </h2>
 
           {/* Rating summary row */}
-          <div style={{
+          <div className="pd__rating-summary" style={{
             display: 'grid', gridTemplateColumns: '576px 1fr',
             gap: 80, marginBottom: 40, alignItems: 'start',
           }}>
@@ -226,10 +215,7 @@ export default function ProductDetailPage() {
                   return (
                     <div key={star} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                       <span style={{ fontFamily: FONT_BODY, fontSize: 14, color: '#ffffff', width: 48 }}>{star} stars</span>
-                      <div style={{
-                        flex: 1, height: 8, background: '#ffffff',
-                        borderRadius: 9999, overflow: 'hidden',
-                      }}>
+                      <div style={{ flex: 1, height: 8, background: '#ffffff', borderRadius: 9999, overflow: 'hidden' }}>
                         <div style={{
                           width: `${pct}%`, height: '100%',
                           background: '#3d9481', borderRadius: 9999,
@@ -272,7 +258,7 @@ export default function ProductDetailPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
             {extended.reviews.map((review: any, i: number) => (
               <div key={review.id}>
-                <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: 32 }}>
+                <div className="pd__review-item" style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: 32 }}>
 
                   {/* Left — reviewer info */}
                   <div>
@@ -324,6 +310,84 @@ export default function ProductDetailPage() {
           </div>
         </div>
       </section>
+
+      <style>{`
+        /* ── Mobile ── */
+        @media (max-width: 768px) {
+          .pd__main-section {
+            padding: 0 20px 60px !important;
+          }
+          .pd__main-grid {
+            grid-template-columns: 1fr !important;
+            gap: 28px !important;
+            padding-top: 40px !important;
+          }
+          .pd__main-grid h1 {
+            font-size: 28px !important;
+            line-height: 1.2 !important;
+            margin-bottom: 16px !important;
+          }
+          .pd__main-grid p {
+            font-size: 15px !important;
+          }
+
+          .pd__related-section {
+            padding: 0 20px 60px !important;
+          }
+          .pd__related-section h2 {
+            font-size: 28px !important;
+            line-height: 1.3 !important;
+          }
+          .pd__related-grid {
+            grid-template-columns: 1fr !important;
+            gap: 40px !important;
+          }
+
+          .pd__review-section {
+            padding: 0 20px 80px !important;
+          }
+          .pd__rating-summary {
+            grid-template-columns: 1fr !important;
+            gap: 32px !important;
+          }
+          .pd__review-item {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+          }
+        }
+
+        /* ── Tablet ── */
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .pd__main-section {
+            padding: 0 32px 80px !important;
+          }
+          .pd__main-grid {
+            grid-template-columns: 1fr 1fr !important;
+            gap: 40px !important;
+            padding-top: 60px !important;
+          }
+          .pd__main-grid h1 {
+            font-size: 32px !important;
+            line-height: 1.2 !important;
+          }
+
+          .pd__related-section {
+            padding: 0 32px 80px !important;
+          }
+          .pd__related-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 32px !important;
+          }
+
+          .pd__review-section {
+            padding: 0 32px 80px !important;
+          }
+          .pd__rating-summary {
+            grid-template-columns: 1fr 1fr !important;
+            gap: 40px !important;
+          }
+        }
+      `}</style>
     </main>
   )
 }
@@ -378,7 +442,7 @@ function AddCartBtn({ onClick }: { onClick: () => void }) {
   )
 }
 
-// ── Related Card (rounded corners, sesuai Figma "You May Also Like") ──
+// ── Related Card ────────────────────────────────────────────────
 function RelatedCard({ product, onAdd }: { product: any; onAdd: () => void }) {
   const [hovered, setHovered] = useState(false)
   const [addHovered, setAddHovered] = useState(false)
@@ -405,7 +469,6 @@ function RelatedCard({ product, onAdd }: { product: any; onAdd: () => void }) {
         </div>
       </Link>
 
-      {/* Name + Volume */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 2 }}>
         <span style={{ fontFamily: FONT_DISPLAY, fontSize: 32, fontWeight: 700, color: '#ffffff', lineHeight: '57px' }}>
           {product.name}
@@ -418,7 +481,6 @@ function RelatedCard({ product, onAdd }: { product: any; onAdd: () => void }) {
         {product.type}
       </p>
 
-      {/* Pricing */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
         <span style={{ fontFamily: FONT_BODY, fontSize: 24, fontWeight: 500, color: '#ffffff', lineHeight: '57px' }}>
           ${product.price.toFixed(2)}
@@ -430,7 +492,6 @@ function RelatedCard({ product, onAdd }: { product: any; onAdd: () => void }) {
         )}
       </div>
 
-      {/* Add to Cart */}
       <button
         onClick={onAdd}
         onMouseEnter={() => setAddHovered(true)}

@@ -73,7 +73,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav links */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 48 }}>
+        <div className="navbar__links" style={{ display: 'flex', alignItems: 'center', gap: 48 }}>
           {NAV_LINKS.map(link => {
             const active = location.pathname === link.to
             return (
@@ -92,27 +92,30 @@ export default function Navbar() {
 
         {/* Actions */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-          {[
-            { icon: <SearchIcon />, label: 'Search' },
-            { icon: <AccountIcon />, label: 'Account', to: '/profile' },
-            { icon: <WishlistIcon />, label: 'Wishlist' },
-          ].map(({ icon, label, to }) =>
-            to ? (
-              <Link key={label} to={to} aria-label={label}
-                style={{ color: 'rgba(255,255,255,0.85)', display: 'flex', transition: 'color 0.2s' }}>
-                {icon}
-              </Link>
-            ) : (
-              <button key={label} aria-label={label}
-                style={{ color: 'rgba(255,255,255,0.85)', display: 'flex', transition: 'color 0.2s' }}>
-                {icon}
-              </button>
-            )
-          )}
+          {/* Desktop-only icons */}
+          <div className="navbar__icons-desktop" style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+            {[
+              { icon: <SearchIcon />, label: 'Search' },
+              { icon: <AccountIcon />, label: 'Account', to: '/profile' },
+              { icon: <WishlistIcon />, label: 'Wishlist' },
+            ].map(({ icon, label, to }) =>
+              to ? (
+                <Link key={label} to={to} aria-label={label}
+                  style={{ color: 'rgba(255,255,255,0.85)', display: 'flex', transition: 'color 0.2s' }}>
+                  {icon}
+                </Link>
+              ) : (
+                <button key={label} aria-label={label}
+                  style={{ color: 'rgba(255,255,255,0.85)', display: 'flex', transition: 'color 0.2s', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+                  {icon}
+                </button>
+              )
+            )}
+          </div>
 
           {/* Cart */}
           <button onClick={openCart} aria-label="Cart"
-            style={{ position: 'relative', color: 'rgba(255,255,255,0.85)', display: 'flex' }}>
+            style={{ position: 'relative', color: 'rgba(255,255,255,0.85)', display: 'flex', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
             <CartIcon />
             {totalItems > 0 && (
               <span style={{
@@ -131,7 +134,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(v => !v)}
             aria-label="Menu"
-            style={{ color: '#ffffff', display: 'none' }}
+            style={{ color: '#ffffff', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
             className="mobile-menu-btn"
           >
             {mobileOpen ? <CloseIcon /> : <MenuIcon />}
@@ -167,8 +170,12 @@ export default function Navbar() {
       )}
 
       <style>{`
+        .mobile-menu-btn { display: none; }
         @media (max-width: 768px) {
           .mobile-menu-btn { display: flex !important; }
+          .navbar__links { display: none !important; }
+          .navbar__icons-desktop { display: none !important; }
+          .navbar { padding: 0 20px !important; }
         }
       `}</style>
     </>

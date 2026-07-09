@@ -5,7 +5,6 @@ const FONT_LOGO    = "Qaligo"
 const FONT_DISPLAY = "'Plus Jakarta Sans', sans-serif"
 const FONT_BODY    = "Inter, sans-serif"
 
-// Mock orders — in real app would come from store/API
 const MOCK_ORDERS = [
   {
     id: '#7777',
@@ -35,20 +34,16 @@ export default function OrdersPage() {
 
   return (
     <div style={{
-      minHeight: '100vh',
-      background: '#000000',
-      position: 'relative',
-      overflow: 'hidden',
+      minHeight: '100vh', background: '#000000',
+      position: 'relative', overflow: 'hidden',
     }}>
-      {/* Background image — right side, sesuai referensi */}
+      {/* Background */}
       <div style={{
         position: 'absolute', inset: 0,
-          backgroundImage: "url('/assets/images/long-bg6.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 30%',
-          backgroundRepeat: 'no-repeat',
+        backgroundImage: "url('/assets/images/long-bg6.png')",
+        backgroundSize: 'cover', backgroundPosition: 'center 30%',
+        backgroundRepeat: 'no-repeat',
       }} />
-      {/* Dark fade from left */}
       <div style={{
         position: 'absolute', inset: 0, zIndex: 0,
         background: 'linear-gradient(90deg, rgba(0,0,0,1) 50%, rgba(0,0,0,0.4) 100%)',
@@ -58,38 +53,31 @@ export default function OrdersPage() {
       <div style={{ position: 'relative', zIndex: 1 }}>
 
         {/* ── Header ────────────────────────────────────────────── */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          position: 'relative',
-          padding: '32px 64px 24px',
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
-        }}>
-          {/* Logo center */}
-          <span style={{
-            fontFamily: FONT_LOGO, fontSize: 10,
-            color: '#ffffff'
-          }}>
+        <div
+          className="orders__header"
+          style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            position: 'relative', padding: '32px 64px 24px',
+            borderBottom: '1px solid rgba(255,255,255,0.08)',
+          }}
+        >
+          <span style={{ fontFamily: FONT_LOGO, fontSize: 10, color: '#ffffff' }}>
             essentia
           </span>
-
-          {/* Icons right */}
-          <div style={{
-            position: 'absolute', right: 64,
-            display: 'flex', alignItems: 'center', gap: 32,
-          }}>
+          <div style={{ position: 'absolute', right: 64, display: 'flex', alignItems: 'center', gap: 32 }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-                <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
               <path d="M16 10a4 4 0 0 1-8 0"/>
             </svg>
           </div>
         </div>
 
         {/* ── Content ───────────────────────────────────────────── */}
-        <div style={{ padding: '0 64px 80px' }}>
+        <div className="orders__content" style={{ padding: '0 64px 80px' }}>
           <div style={{ maxWidth: 1312, margin: '0 auto' }}>
 
-            {/* Back + Orders heading */}
+            {/* Back + heading */}
             <div style={{ paddingTop: 32, marginBottom: 24 }}>
               <button
                 onClick={() => navigate(-1)}
@@ -104,8 +92,7 @@ export default function OrdersPage() {
                 onMouseLeave={e => (e.currentTarget.style.color = '#a4a4a4')}
               >
                 <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
-                  <path d="M15 7H1M1 7L7 1M1 7l6 6"
-                    stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M15 7H1M1 7L7 1M1 7l6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
                 Back
               </button>
@@ -118,13 +105,15 @@ export default function OrdersPage() {
             </div>
 
             {/* ── Table header ──────────────────────────────────── */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '112px 1fr 1fr 120px',
-              gap: 0,
-              paddingBottom: 8,
-            }}>
-              <div /> {/* thumbnails col */}
+            <div
+              className="orders__table-header"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '112px 1fr 1fr 120px',
+                gap: 0, paddingBottom: 8,
+              }}
+            >
+              <div />
               <ColHeader>Order</ColHeader>
               <ColHeader>Status</ColHeader>
               <ColHeader style={{ textAlign: 'right' }}>Total</ColHeader>
@@ -141,15 +130,43 @@ export default function OrdersPage() {
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .orders__header {
+            padding: 24px 20px !important;
+          }
+          .orders__header > div[style*="position: absolute"] {
+            right: 20px !important;
+          }
+          .orders__content {
+            padding: 0 20px 60px !important;
+          }
+          .orders__table-header {
+            grid-template-columns: 80px 1fr 80px !important;
+          }
+          /* hide Status column header on mobile */
+          .orders__table-header > *:nth-child(3) {
+            display: none !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .orders__header {
+            padding: 28px 32px !important;
+          }
+          .orders__content {
+            padding: 0 32px 80px !important;
+          }
+        }
+      `}</style>
     </div>
   )
 }
 
-// ── Column header ────────────────────────────────────────────────
 function ColHeader({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <div style={{
-      fontFamily: "Inter, sans-serif", fontSize: 18, fontWeight: 500,
+      fontFamily: FONT_BODY, fontSize: 18, fontWeight: 500,
       color: '#bbbbbb', lineHeight: '27px', padding: '0 0 8px',
       ...style,
     }}>
@@ -158,29 +175,24 @@ function ColHeader({ children, style }: { children: React.ReactNode; style?: Rea
   )
 }
 
-// ── Order row ────────────────────────────────────────────────────
 function OrderRow({ order, isLast }: { order: typeof MOCK_ORDERS[0]; isLast: boolean }) {
   return (
     <>
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: '112px 1fr 1fr 120px',
-        gap: 0,
-        alignItems: 'center',
-        padding: '20px 0',
-      }}>
-
-        {/* Thumbnails — stacked/overlapping */}
+      <div
+        className="orders__row"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '112px 1fr 1fr 120px',
+          gap: 0, alignItems: 'center', padding: '20px 0',
+        }}
+      >
+        {/* Thumbnails */}
         <div style={{ position: 'relative', height: 52 }}>
           {order.thumbnails.map((thumb, i) => (
             <div key={i} style={{
-              position: 'absolute',
-              left: i * 36,
-              top: i === 0 ? 0 : 8,
-              width: i === 0 ? 45 : 35,
-              height: i === 0 ? 46 : 36,
-              overflow: 'hidden',
-              background: '#1a1a1a',
+              position: 'absolute', left: i * 36, top: i === 0 ? 0 : 8,
+              width: i === 0 ? 45 : 35, height: i === 0 ? 46 : 36,
+              overflow: 'hidden', background: '#1a1a1a',
               zIndex: order.thumbnails.length - i,
             }}>
               <img src={thumb.src} alt={thumb.alt}
@@ -192,37 +204,51 @@ function OrderRow({ order, isLast }: { order: typeof MOCK_ORDERS[0]; isLast: boo
 
         {/* Order info */}
         <div>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: 18, fontWeight: 600, color: '#ffffff', lineHeight: '27px' }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 18, fontWeight: 600, color: '#ffffff', lineHeight: '27px' }}>
             {order.id}
           </p>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: 18, fontWeight: 500, color: '#bbbbbb', lineHeight: '27px' }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 18, fontWeight: 500, color: '#bbbbbb', lineHeight: '27px' }}>
             {order.itemCount} Items
           </p>
         </div>
 
         {/* Status + date */}
-        <div>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: 18, fontWeight: 600, color: '#ffffff', lineHeight: '27px' }}>
+        <div className="orders__row-status">
+          <p style={{ fontFamily: FONT_BODY, fontSize: 18, fontWeight: 600, color: '#ffffff', lineHeight: '27px' }}>
             {order.status}
           </p>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: 18, fontWeight: 500, color: '#bbbbbb', lineHeight: '27px' }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 18, fontWeight: 500, color: '#bbbbbb', lineHeight: '27px' }}>
             {order.date}
           </p>
         </div>
 
         {/* Total */}
         <div style={{ textAlign: 'right' }}>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: 20, fontWeight: 700, color: '#ffffff', lineHeight: '57px' }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 20, fontWeight: 700, color: '#ffffff', lineHeight: '57px' }}>
             ${order.total.toFixed(2)}
           </p>
         </div>
-
       </div>
 
-      {/* Row divider */}
       {!isLast && (
         <div style={{ height: 1, background: 'rgba(164,164,164,0.3)' }} />
       )}
+
+      <style>{`
+        @media (max-width: 768px) {
+          .orders__row {
+            grid-template-columns: 80px 1fr 80px !important;
+            gap: 8px !important;
+          }
+          .orders__row-status {
+            display: none !important;
+          }
+          .orders__row p {
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+          }
+        }
+      `}</style>
     </>
   )
 }

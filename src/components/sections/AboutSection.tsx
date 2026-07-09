@@ -99,24 +99,27 @@ export default function AboutSection() {
       id="about"
       style={{
         padding: '0px 64px',
-        background: 'transparent',   // ← long-bg dari HomePage
+        background: 'transparent',
         overflow: 'hidden',
       }}
     >
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{
-          display: 'grid', gridTemplateColumns: '1fr 1fr',
-          alignItems: 'center', gap: 80, marginBottom: 60,
-        }}>
+        <div
+          className="about__hero-grid"
+          style={{
+            display: 'grid', gridTemplateColumns: '1fr 1fr',
+            alignItems: 'center', gap: 80, marginBottom: 60,
+          }}
+        >
           {/* Image */}
-          <div style={{ borderRadius: 24, overflow: 'hidden', aspectRatio: '4/5', background: 'transparent' }}>
+          <div className="about__image-wrapper" style={{ borderRadius: 24, overflow: 'hidden', aspectRatio: '4/5', background: 'transparent' }}>
             <img
               ref={imgRef}
               className="about__image anim-fade-in"
               src="/assets/images/about-image.png"
               alt="About Essentia"
               loading="lazy"
-              style={{ width: '100%', height: '100%', objectFit: 'cover',objectPosition: '80% center', willChange: 'transform' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '80% center', willChange: 'transform' }}
             />
           </div>
 
@@ -146,94 +149,122 @@ export default function AboutSection() {
         </div>
 
         {/* Unified Feature Container */}
-<div
-  style={{
-    maxWidth: 1500,
-    margin: ' -130px auto 0',
-
-    padding: '60px 50px',
-
-    background:
-      'linear-gradient(323deg, rgba(198,166,103,0.05) 0%, rgba(61,148,129,0.05) 100%)',
-
-          backdropFilter: 'blur(50px)',
-    WebkitBackdropFilter: 'blur(50px)',
-
-    border: '1px solid #1a5c50',
-
-    boxShadow: `
-      0 8px 32px rgba(0,0,0,0.25),
-      inset 0 1px 0 rgba(255,255,255,0.08)
-    `,
-
-    borderRadius: 36,
-  }}
->
-  <div
-    style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(3, 1fr)',
-      gap: 40,
-    }}
-  >
-    {FEATURES.map((feature, index) => (
-      <div
-        key={index}
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
-        }}
-      >
-        {/* Circle */}
         <div
+          className="about__features-container"
           style={{
-            width: 90,
-            height: 90,
-            borderRadius: '50%',
-
-            background: 'rgba(201,168,106,0.10)',
-
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-
-            marginBottom: 20,
+            maxWidth: 1500,
+            margin: '-130px auto 0',
+            padding: '60px 50px',
+            background: 'linear-gradient(323deg, rgba(198,166,103,0.05) 0%, rgba(61,148,129,0.05) 100%)',
+            backdropFilter: 'blur(50px)',
+            WebkitBackdropFilter: 'blur(50px)',
+            border: '1px solid #1a5c50',
+            boxShadow: `0 8px 32px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08)`,
+            borderRadius: 36,
           }}
         >
-          {feature.icon}
+          <div
+            className="about__features-grid"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: 40,
+            }}
+          >
+            {FEATURES.map((feature, index) => (
+              <div
+                key={index}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  textAlign: 'center',
+                }}
+              >
+                {/* Circle */}
+                <div
+                  style={{
+                    width: 90,
+                    height: 90,
+                    borderRadius: '50%',
+                    background: 'rgba(201,168,106,0.10)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: 20,
+                  }}
+                >
+                  {feature.icon}
+                </div>
+
+                <h3
+                  style={{
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 18,
+                    fontWeight: 700,
+                    color: '#ffffff',
+                    marginBottom: 10,
+                  }}
+                >
+                  {feature.title}
+                </h3>
+
+                <p
+                  style={{
+                    fontFamily: FONT_BODY,
+                    fontSize: 14,
+                    color: '#a4a4a4',
+                    lineHeight: 1.6,
+                    margin: 0,
+                  }}
+                >
+                  {feature.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-
-        <h3
-          style={{
-            fontFamily: FONT_DISPLAY,
-            fontSize: 18,
-            fontWeight: 700,
-            color: '#ffffff',
-
-            marginBottom: 10,
-          }}
-        >
-          {feature.title}
-        </h3>
-
-        <p
-          style={{
-            fontFamily: FONT_BODY,
-            fontSize: 14,
-            color: '#a4a4a4',
-            lineHeight: 1.6,
-            margin: 0,
-          }}
-        >
-          {feature.desc}
-        </p>
       </div>
-    ))}
-  </div>
-</div>
-      </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .about-section {
+            padding: 60px 20px !important;
+          }
+          .about__hero-grid {
+            grid-template-columns: 1fr !important;
+            gap: 32px !important;
+            margin-bottom: 32px !important;
+          }
+          .about__image-wrapper {
+            aspect-ratio: 4/3 !important;
+          }
+          .about__features-container {
+            margin: 0 auto !important;
+            padding: 36px 24px !important;
+            border-radius: 24px !important;
+          }
+          .about__features-grid {
+            grid-template-columns: 1fr !important;
+            gap: 28px !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .about-section {
+            padding: 0 32px !important;
+          }
+          .about__hero-grid {
+            gap: 40px !important;
+          }
+          .about__features-container {
+            margin: -60px auto 0 !important;
+            padding: 48px 32px !important;
+          }
+          .about__features-grid {
+            gap: 24px !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

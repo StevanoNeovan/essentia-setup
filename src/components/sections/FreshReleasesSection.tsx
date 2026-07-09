@@ -10,7 +10,7 @@ export default function FreshReleasesSection() {
   const freshProducts = productsData.filter(p => !p.featured).slice(0, 2)
 
   return (
-    <section style={{ padding: '100px 64px', background: 'transparent' }}>
+    <section className="fresh-releases-section" style={{ padding: '100px 64px', background: 'transparent' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <h2 className="anim-fade-up" style={{
           fontFamily: FONT_DISPLAY,
@@ -25,7 +25,7 @@ export default function FreshReleasesSection() {
           {freshProducts.map((product, index) => (
             <div
               key={product.id}
-              className="anim-fade-up"
+              className={`anim-fade-up fresh-releases__row${index % 2 !== 0 ? ' fresh-releases__row--reversed' : ''}`}
               style={{
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
@@ -52,6 +52,36 @@ export default function FreshReleasesSection() {
           <Button variant="outline" iconRight={true}>Explore Collection</Button>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .fresh-releases-section {
+            padding: 60px 20px !important;
+          }
+          .fresh-releases__row {
+            grid-template-columns: 1fr !important;
+            gap: 28px !important;
+          }
+          /* On mobile, always show image first then info */
+          .fresh-releases__row--reversed {
+            direction: ltr !important;
+          }
+          .fresh-releases__row--reversed > *:first-child {
+            order: 2;
+          }
+          .fresh-releases__row--reversed > *:last-child {
+            order: 1;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .fresh-releases-section {
+            padding: 80px 32px !important;
+          }
+          .fresh-releases__row {
+            gap: 32px !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

@@ -6,7 +6,6 @@ import productsData from '../data/products.json'
 const FONT_DISPLAY = "'Plus Jakarta Sans', sans-serif"
 const FONT_BODY    = "Inter, sans-serif"
 
-// Extend mock data to have 8 products matching Figma
 const COLLECTION_PRODUCTS = [
   ...productsData,
   {
@@ -68,13 +67,12 @@ export default function CollectionPage() {
     <main id="collection" style={{ background: '#0a0f0e', minHeight: '100vh' }}>
 
       {/* ── HERO BANNER ──────────────────────────────────────────── */}
-      <section style={{
+      <section className="collection__hero" style={{
         position: 'relative',
         width: '100%',
         height: 620,
         overflow: 'hidden',
       }}>
-        {/* Background image */}
         <div style={{
           position: 'absolute', inset: 0,
           backgroundImage: "url('/assets/images/long-bg6.png')",
@@ -82,14 +80,12 @@ export default function CollectionPage() {
           backgroundPosition: 'center 30%',
           backgroundRepeat: 'no-repeat',
         }} />
-        {/* Gradient overlay — bottom heavy */}
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.75) 100%)',
         }} />
 
-        {/* Title + description — centered at bottom */}
-        <div style={{
+        <div className="collection__hero-text" style={{
           position: 'absolute', bottom: 0, left: 0, right: 0,
           display: 'flex', flexDirection: 'column', alignItems: 'center',
           padding: '0 64px 48px',
@@ -115,7 +111,7 @@ export default function CollectionPage() {
       </section>
 
       {/* ── FILTER + GRID ─────────────────────────────────────────── */}
-      <section style={{ padding: '0 64px 80px' }}>
+      <section className="collection__body" style={{ padding: '0 64px 80px' }}>
         <div style={{ maxWidth: 1320, margin: '0 auto' }}>
 
           {/* Filter bar */}
@@ -138,13 +134,12 @@ export default function CollectionPage() {
                   cursor: 'pointer',
                 }}
               >
-                Filters
+                {activeCategory === 'All' ? 'Filters' : activeCategory}
                 <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
                   <path d="M1 1l7 7 7-7" stroke="white" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
               </button>
 
-              {/* Dropdown */}
               {filterOpen && (
                 <div style={{
                   position: 'absolute', top: '100%', left: 0, marginTop: 8,
@@ -186,9 +181,9 @@ export default function CollectionPage() {
             </span>
           </div>
 
-          {/* Product grid — 4 columns */}
+          {/* Product grid */}
           {filtered.length > 0 ? (
-            <div style={{
+            <div className="collection__grid" style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(4, 1fr)',
               gap: '32px 24px',
@@ -212,18 +207,56 @@ export default function CollectionPage() {
 
         </div>
       </section>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .collection__hero {
+            height: 480px !important;
+          }
+          .collection__hero-text {
+            padding: 0 24px 36px !important;
+          }
+          .collection__hero-text h1 {
+            font-size: 36px !important;
+            line-height: 1.2 !important;
+          }
+          .collection__hero-text p {
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+          }
+          .collection__body {
+            padding: 0 20px 60px !important;
+          }
+          .collection__grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 24px 16px !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .collection__hero {
+            height: 520px !important;
+          }
+          .collection__hero-text {
+            padding: 0 40px 40px !important;
+          }
+          .collection__body {
+            padding: 0 32px 80px !important;
+          }
+          .collection__grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+          }
+        }
+      `}</style>
     </main>
   )
 }
 
-// ── Product Card sesuai Figma Collection ─────────────────────────
+// ── Product Card ──────────────────────────────────────────────────
 function CollectionCard({ product, onAdd }: { product: any; onAdd: () => void }) {
   const [imgHovered, setImgHovered] = useState(false)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-
-      {/* Image — white background sesuai Figma */}
       <Link to={`/collection/${product.id}`} style={{ textDecoration: 'none', display: 'block' }}>
         <div
           onMouseEnter={() => setImgHovered(true)}
@@ -251,7 +284,6 @@ function CollectionCard({ product, onAdd }: { product: any; onAdd: () => void })
         </div>
       </Link>
 
-      {/* Name */}
       <p style={{
         fontFamily: FONT_DISPLAY,
         fontSize: 16, fontWeight: 700,
@@ -261,11 +293,8 @@ function CollectionCard({ product, onAdd }: { product: any; onAdd: () => void })
         {product.name} - {product.type}
       </p>
 
-      {/* Pricing row */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, lineHeight: '57px' }}>
-        <span style={{
-          fontFamily: FONT_BODY, fontSize: 16, fontWeight: 500, color: '#ffffff',
-        }}>
+        <span style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 500, color: '#ffffff' }}>
           ${product.price.toFixed(2)}
         </span>
         {product.originalPrice && (
@@ -278,7 +307,6 @@ function CollectionCard({ product, onAdd }: { product: any; onAdd: () => void })
         )}
       </div>
 
-      {/* Add to Cart */}
       <AddToCartBtn onAdd={onAdd} />
     </div>
   )

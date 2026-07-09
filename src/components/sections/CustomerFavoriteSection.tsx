@@ -29,7 +29,7 @@ export default function CustomerFavoriteSection() {
       style={{
         position: 'relative',
         padding: '100px 64px 80px',
-        background: 'transparent',   // ← long-bg dari HomePage yang tampil
+        background: 'transparent',
         overflow: 'hidden',
       }}
     >
@@ -53,7 +53,7 @@ export default function CustomerFavoriteSection() {
 
         <div
           ref={cardsRef}
-          className="product-grid"
+          className="customer-favorite__grid product-grid"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28 }}
         >
           {featured.map((product, i) => (
@@ -66,6 +66,26 @@ export default function CustomerFavoriteSection() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .customer-favorite-section {
+            padding: 60px 20px 60px !important;
+          }
+          .customer-favorite__grid {
+            grid-template-columns: 1fr !important;
+            gap: 20px !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .customer-favorite-section {
+            padding: 80px 32px 60px !important;
+          }
+          .customer-favorite__grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }
