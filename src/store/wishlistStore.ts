@@ -1,6 +1,14 @@
 import { create } from 'zustand';
+import { Product } from './cartStore';
 
-export const useWishlistStore = create((set, get) => ({
+export interface WishlistStoreState {
+  items: Product[];
+  toggle: (product: Product) => void;
+  isWishlisted: (productId: string) => boolean;
+  removeItem: (productId: string) => void;
+}
+
+export const useWishlistStore = create<WishlistStoreState>((set, get) => ({
   items: [],
 
   toggle: (product) => {

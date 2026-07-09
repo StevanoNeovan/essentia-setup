@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger } from '../utils/gsapConfig';
  * Sesuai Animation Spec B.1
  */
 export function initSectionTitleReveal() {
-  gsap.utils.toArray('.section-title').forEach((title) => {
+  gsap.utils.toArray<HTMLElement>('.section-title').forEach((title) => {
     gsap.fromTo(
       title,
       { opacity: 0, y: 30 },
@@ -28,7 +28,7 @@ export function initSectionTitleReveal() {
  * Sesuai Animation Spec B.2
  */
 export function initProductCardReveal() {
-  gsap.utils.toArray('.product-grid').forEach((grid) => {
+  gsap.utils.toArray<HTMLElement>('.product-grid').forEach((grid) => {
     const cards = grid.querySelectorAll('.product-card');
     gsap.fromTo(
       cards,
@@ -110,8 +110,8 @@ export function initLeafParallax() {
  * Generic fade-in untuk .anim-fade-in
  * Sesuai Animation Spec B.5
  */
-export function initFadeInElements(container = document) {
-  gsap.utils.toArray('.anim-fade-in', container).forEach((el) => {
+export function initFadeInElements(container: Document | HTMLElement = document) {
+  gsap.utils.toArray<HTMLElement>('.anim-fade-in', container).forEach((el) => {
     gsap.fromTo(
       el,
       { opacity: 0, y: 24 },
@@ -175,7 +175,12 @@ export function closeCartDrawer() {
   gsap.to('.cart-drawer', { x: '100%', duration: 0.4, ease: 'power3.in' });
   gsap.to('.cart-overlay', {
     opacity: 0, duration: 0.3, ease: 'power2.in',
-    onComplete: () => { document.querySelector('.cart-overlay').style.display = 'none'; },
+    onComplete: () => {
+      const overlay = document.querySelector<HTMLElement>('.cart-overlay');
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
+    },
   });
   document.body.style.overflow = '';
 }

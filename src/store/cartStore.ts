@@ -1,6 +1,42 @@
 import { create } from 'zustand';
 
-export const useCartStore = create((set, get) => ({
+export interface Product {
+  id: string;
+  name: string;
+  volume: string;
+  type: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  category?: string;
+  featured?: boolean;
+  slug?: string;
+  description?: string;
+  topNotes?: string;
+  middleNotes?: string;
+  bottomNotes?: string;
+  rating?: number;
+  reviewCount?: number;
+}
+
+export interface CartItem extends Product {
+  quantity: number;
+}
+
+export interface CartStoreState {
+  items: CartItem[];
+  isOpen: boolean;
+  totalItems: number;
+  totalPrice: number;
+  addItem: (product: Product & { quantity?: number }) => void;
+  removeItem: (productId: string) => void;
+  updateQuantity: (productId: string, quantity: number) => void;
+  clearCart: () => void;
+  openCart: () => void;
+  closeCart: () => void;
+}
+
+export const useCartStore = create<CartStoreState>((set, get) => ({
   items: [],
   isOpen: false,
 
@@ -16,14 +52,15 @@ export const useCartStore = create((set, get) => ({
   addItem: (product) => {
     const { items } = get();
     const existing = items.find((i) => i.id === product.id);
+    const qtyToAdd = product.quantity ?? 1;
     if (existing) {
       set({
         items: items.map((i) =>
-          i.id === product.id ? { ...i, quantity: i.quantity + 1 } : i
+          i.id === product.id ? { ...i, quantity: i.quantity + qtyToAdd } : i
         ),
       });
     } else {
-      set({ items: [...items, { ...product, quantity: 1 }] });
+      set({ items: [...items, { ...product, quantity: qtyToAdd }] });
     }
   },
 

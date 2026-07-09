@@ -6,7 +6,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-import { gsap, ScrollTrigger } from '@utils/gsapConfig'
+import { gsap, ScrollTrigger } from '@/utils/gsapConfig'
 
 const prefersReducedMotion = (): boolean =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches

@@ -1,16 +1,31 @@
 import { clsx } from 'clsx';
+import React from 'react';
 
 const alignMap = {
-  left:   'text-left',
+  left: 'text-left',
   center: 'text-center',
-  right:  'text-right',
+  right: 'text-right',
 };
+
+interface SectionTitleProps {
+  children?: React.ReactNode;
+  align?: 'left' | 'center' | 'right';
+  className?: string;
+  as?: React.ElementType;
+  style?: React.CSSProperties;
+}
 
 /**
  * SectionTitle
  * Plus Jakarta Sans, uppercase, letter-spacing 0.12em, font-weight 700
  */
-export default function SectionTitle({ children, align = 'left', className, as: Tag = 'h2' }) {
+export default function SectionTitle({
+  children,
+  align = 'left',
+  className = '',
+  as: Tag = 'h2',
+  style,
+}: SectionTitleProps) {
   return (
     <Tag
       className={clsx(
@@ -24,6 +39,7 @@ export default function SectionTitle({ children, align = 'left', className, as: 
         fontWeight: 700,
         letterSpacing: '0.12em',
         textTransform: 'uppercase',
+        ...style,
       }}
     >
       {children}
